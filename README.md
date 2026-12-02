@@ -14,6 +14,69 @@ Consultations use your selected AI subscription and require internet access;
 local storage does not imply offline AI inference. Missing provider access is
 shown as unavailable, and your question remains saved.
 
+## What the app does
+
+Describe a decision or problem in English or Ukrainian and follow a consultation
+with three kinds of participant:
+
+1. **Head Consultant** reads the complete current request, creates individually
+   addressed assignments and chooses specialist roles, including a new role when
+   the task needs it. The Head coordinates the work and writes the final
+   **Consolidated advice**.
+2. **Specialist consultants** receive the complete current request plus their own
+   role, assignment and relevant evidence. Independent assignments run in parallel;
+   assignments with dependencies wait for the needed results.
+3. **Critic** reviews the team's results, identifies material defects and issues
+   targeted correction orders. Affected consultants must correct the work, give
+   an evidence-based objection or identify missing evidence. Critic assesses
+   fulfillment; unresolved findings remain explicit in provisional final advice.
+
+The Head and specialists use Codex. Critic can use Codex or Claude Code, according
+to your selected subscription, model and reasoning settings. Settings also offers
+**1, 2, 3, 5 or Auto specialists**, excluding Head and Critic, and **1, 3, 5 or Auto
+review rounds**. Auto specialist count lets Head choose one to five specialists;
+Auto review depth lets Head decide when to close, within ten review rounds.
+Saved setting and instruction changes apply to future requests; accepted work
+keeps its own snapshot.
+
+- **Discussion, Outcome, Sources and Usage** let you follow the exchange, read
+  the final advice, inspect supporting links and examine reported model usage.
+- **Public web research** can gather current evidence through the Codex research
+  route using a minimized public query. The complete private request and discussion
+  are excluded from that research call. Claude Critic evaluates supplied evidence
+  and has no direct browsing or file tools.
+- **Conversations** keeps confirmed messages, source records and image attachments
+  locally. You can reopen, export or explicitly delete saved conversations.
+- **Browser controls** include light/dark themes, chat navigation arrows, optional
+  message sounds, and voice-to-text where the browser supports it.
+
+Each **Send** starts an independent request, even within the same saved
+conversation, without earlier requests, other chats or saved memory as context.
+Only one consultation can run at a time. **Stop** stops active work, **Continue**
+resumes stopped work and **Retry** retries failed or missing work while retaining
+confirmed results. **Continue conversation** reopens the input for a new request;
+it does not add earlier messages to that request's context.
+
+## Files: supported formats and limits
+
+| Operation | Supported formats | Limits and behavior |
+| --- | --- | --- |
+| Image upload | JPEG (`.jpg`, `.jpeg`), PNG, WebP | Up to four images per message, each at most 8 MiB. |
+| Document or text-file upload | None | PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX, RTF, TXT, Markdown and other documents cannot be uploaded. Paste the relevant text into the message. |
+| Other uploads | None | SVG, GIF, HEIC/HEIF, audio, video, archives and all other file formats are rejected. |
+| Conversation export | RTF | Includes confirmed messages, roles, timestamps, sources, supported text formatting and tables. Images appear as references, with their files available separately from the conversation. |
+
+**Uploaded images are stored attachments, not visual input to the AI.** Current
+provider routes are text-only: participants receive a notice that an image is
+attached, but cannot examine its pixels or extract its text. Describe the relevant
+image content in your message; uploading a screenshot alone does not give the
+consultants its contents.
+
+Image validation checks the actual bytes and supported container structure;
+renaming an unsupported file does not make it acceptable. Oversized, malformed
+or unsupported images are rejected without discarding the typed draft. Voice
+input produces editable text through the browser; it is not an audio-file upload.
+
 ## Start
 
 Install Node.js 22.13 or later in the 22 series, or Node.js 24, and Git. Then:
@@ -194,6 +257,20 @@ HTTPS application for real saved work.
 Tests use disposable local data and synthetic provider responses. Browser engine
 checks are distinct from native Safari/Edge, physical mobile devices and real
 subscription acceptance; the verification document records the actual scope.
+
+### Google Drive and development evidence
+
+The repository's [SDD evidence policy](forge/evidence-policy.json) selects Google
+Drive with a **30-day retention policy** for development verification artifacts,
+such as test logs, reports and screenshots. Developers configure destination
+access privately; copying this repository does not grant access to an existing
+evidence store.
+
+**Running NanoDuck does not require Google Drive or a Google account.** The
+application stores conversations, attachments and settings in its encrypted local
+workspace. This development evidence configuration does not synchronize or back
+up those private records to Drive. Use the local recovery commands above for
+application backups.
 
 ## License and business permission
 

@@ -1,0 +1,30 @@
+{
+  "owner_skill": "to-qa-checklist",
+  "invocation_id": "readme-capabilities-20261202-qa",
+  "reviewed_at": "2026-12-02T14:26:46.589940+00:00",
+  "path": "docs/qa-checklist.md",
+  "content_hash": "ebd764142bc9a6ad8283e96bee92d16ce4b43d62b979730eaff8aaa91b8df7c4",
+  "repository_observation_id": "readme-capabilities-20261202-qa-source-inventory",
+  "previous_owner_invocation_id": "sdd-migration-20261028-qa",
+  "previous_repository_observation_id": "sdd-migration-20261028-qa-source-inventory",
+  "changed_observed_paths": [
+    "README.md"
+  ],
+  "observed_path_count": 127,
+  "readme_content_hash": "61736fa9a1924c6f465aeb14abd8172ed166ab6f6934daf8c15f7598edf5aeaa",
+  "document_bytes_changed": false,
+  "canonical_check_count": 91,
+  "product_tests_executed_by_owner": false,
+  "release_readiness": "not_evaluated",
+  "independent_source_review": "Separate read-only reviewer verified README statements against runtime source; no factual blockers.",
+  "instruction_basis": {
+    "path": "AGENTS.md",
+    "content_hash": "9e9de3772e818710fd36a0b9861b80fd14f2a219553ee219d3431c68fcf5deea",
+    "loading": "User-supplied host context and explicit reading of the saved root instruction file."
+  },
+  "toolchain": {
+    "checker_sha256": "081363618aef8990f752c17ddb14b452410e11c53da3db6b2f492d01a78b9ba6",
+    "scope": "Installed read-only checker; no skill installation, update or format migration. Published stable differs from the installed source revision; current toolchain release provenance is unverified."
+  },
+  "scope": "README describes existing behavior only. All canonical SDD document bytes, formal check statuses, plan, baseline and implementation gate remain unchanged."
+}
